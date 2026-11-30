@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=75.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agentic-dt-grid"
+version = "0.1.0"
+description = "Agentic AI and Digital Twin smart-grid prototype"
+requires-python = ">=3.11"
+dependencies = [
+  "pandas==2.2.3",
+  "numpy==2.1.3",
+  "scipy==1.14.1",
+  "pulp==2.9.0",
+  "pydantic==2.10.3",
+  "PyYAML==6.0.2",
+  "google-genai==1.2.0",
+  "streamlit==1.41.1",
+  "plotly==5.24.1",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest==8.3.4",
+  "pytest-cov==6.0.0",
+  "ruff==0.8.4",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+addopts = "--cov=src/twin --cov=src/optimizer --cov=src/agents --cov-report=term-missing"
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

@@ -1,0 +1,65 @@
+seed: 42
+horizon_hours: 720
+forecast_horizon: 24
+
+simulation:
+  start: "2026-01-01T00:00:00"
+  time_resolution_hours: 1
+
+consumers:
+  households:
+    base_mw: 180.0
+    peak_mw: 85.0
+    weekend_factor: 1.12
+    noise_std_mw: 6.0
+  businesses:
+    base_mw: 140.0
+    daytime_mw: 95.0
+    weekend_factor: 0.72
+    noise_std_mw: 5.0
+  industries:
+    base_mw: 210.0
+    noise_std_mw: 4.0
+  public_facilities:
+    base_mw: 45.0
+    daytime_mw: 25.0
+    evening_mw: 35.0
+    noise_std_mw: 2.5
+
+generators:
+  wind:
+    capacity_mw: 260.0
+    marginal_cost_per_mwh: 12.0
+    ramp_mw_per_hour: 260.0
+    weibull_shape: 2.0
+    weibull_scale_mps: 8.0
+  solar:
+    capacity_mw: 220.0
+    marginal_cost_per_mwh: 8.0
+    ramp_mw_per_hour: 220.0
+  hydro:
+    capacity_mw: 600.0
+    marginal_cost_per_mwh: 35.0
+    ramp_mw_per_hour: 300.0
+    daily_energy_budget_mwh: 50000.0
+  geothermal:
+    capacity_mw: 600.0
+    marginal_cost_per_mwh: 48.0
+    ramp_mw_per_hour: 600.0
+
+optimizer:
+  unmet_penalty_per_mwh: 10000.0
+  spill_penalty_per_mwh: 100.0
+  ramp_enabled: true
+  hydro_budget_enabled: true
+
+safety:
+  unmet_demand_threshold_pct: 2.0
+  balance_tolerance: 0.000001
+
+stress:
+  demand_increase_pct: 20.0
+  wind_drop_pct: 50.0
+  solar_cloud_factor: 0.35
+  largest_generator_outage: true
+  price_spike_factor: 2.5
